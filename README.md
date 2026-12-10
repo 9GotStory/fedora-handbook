@@ -1,13 +1,13 @@
 # Fedora Workstation Handbook
 
-คู่มือภาษาไทยสำหรับใช้งานและบำรุงรักษา Fedora Development Workstation แบบ CLI-first ฉบับ **v1.3.0** ครอบคลุม 13 บท และ 131 ชุดคำสั่ง โดยอ้างอิงผลตรวจจริงของ Global Frontend Design Baseline (Gates 1–5) วันที่ 6 ธันวาคม 2569 ควบคู่กับ Workstation Audit วันที่ 28 พฤศจิกายน 2569
+คู่มือภาษาไทยสำหรับใช้งานและบำรุงรักษา Fedora Development Workstation แบบ CLI-first ฉบับ **v1.3.1** ครอบคลุม 13 บท และ 133 ชุดคำสั่ง โดยอ้างอิง Canonical Starter Template Baselines (`react-cf-d1-starter-template` และ `react-gas-starter-template`) วันที่ 10 ธันวาคม 2569 ควบคู่กับผลตรวจจริงของ Global Frontend Design Baseline (Gates 1–5) วันที่ 6 ธันวาคม 2569 และ Workstation Audit วันที่ 28 พฤศจิกายน 2569
 
 - [เปิดคู่มือบน GitHub Pages](https://9gotstory.github.io/fedora-handbook/)
 - [ไฟล์คู่มือสำหรับใช้งานแบบออฟไลน์](./fedora-handbook.html) — ดาวน์โหลดแล้วเปิดใน browser ได้โดยตรง
 
 ## สำหรับผู้เริ่มต้น
 
-ก่อนคัดลอก ให้ดูคำอธิบายภาษาไทยเหนือกล่องคำสั่งเพื่อเลือกชุดที่เหมาะกับงาน เมื่อรันแล้ว ให้เทียบผลกับค่าที่ระบุไว้ในคำอธิบาย สำหรับคำสั่งที่แก้ไขข้อมูลหรือเริ่มบริการใหม่ ให้อ่านคำเตือนในกล่องก่อน ฉบับ **v1.3.0** อัปเกรด Global Frontend Design Baseline ของทั้ง 3 Agents (Claude Code, Codex CLI, Antigravity) เป็น 4-Tool Matrix (`impeccable`, `frontend-design`, `web-design-guidelines`, `playwright-cli`), ปรับฐาน Global Skills เป็น `34/34/34`, เพิ่มแนวทาง Open `DESIGN.md` Spec, Global Design Hooks พร้อม Impeccable Engine `0.1.35`, และคำสั่ง `dev-update` V2 (`check | upgrade | rollback`) พร้อมข้อจำกัดจริงแยกตาม Agent
+ก่อนคัดลอก ให้ดูคำอธิบายภาษาไทยเหนือกล่องคำสั่งเพื่อเลือกชุดที่เหมาะกับงาน เมื่อรันแล้ว ให้เทียบผลกับค่าที่ระบุไว้ในคำอธิบาย สำหรับคำสั่งที่แก้ไขข้อมูลหรือเริ่มบริการใหม่ ให้อ่านคำเตือนในกล่องก่อน ฉบับ **v1.3.1** เพิ่มหัวข้อ **Canonical Starter Templates** ในบทที่ 07 ครอบคลุม `9GotStory/react-cf-d1-starter-template` (`bd288a5` / Governance `3dea671` / Spec `#7` / `ADR-0003`) และ `9GotStory/react-gas-starter-template` (`b7697c3` / Spec `#20` / `ADR-0008`) พร้อมอธิบาย Global-First / Zero-Bundled Skills, 3-Layer Governance Separation, การอ้างอิง Matt Pocock Proportional Workflow และ Impeccable 3-Tier UI Overlay, แนวทางเริ่มโปรเจกต์ใหม่, ตารางเปรียบเทียบ Verification Gate และผล Final Acceptance พร้อมข้อจำกัดที่ได้รับอนุมัติ ต่อยอดจากฐาน **v1.3.0** (4-Tool Matrix, Global Skills `34/34/34`, Open `DESIGN.md` Spec, Global Design Hooks + Impeccable Engine `0.1.35`, และ `dev-update` V2)
 
 ## การดูแลคู่มือ
 
