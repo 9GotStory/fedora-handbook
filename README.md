@@ -16,3 +16,12 @@
 เวอร์ชันและสถานะบริการที่ระบุเป็นข้อมูลตามวันที่ตรวจ ควรเช็ก version, path และ scope ปัจจุบันก่อนนำคำสั่งไปใช้ โดยเฉพาะคำสั่งที่อัปเดตแพ็กเกจ เปลี่ยน configuration หรือ restart service
 
 GitHub Pages เผยแพร่ไฟล์ static จากโฟลเดอร์รากของ branch `main` โดย `index.html` เปิดหน้าคู่มือ (ส่งต่อ `#anchor` ไปด้วยเมื่อเปิด JavaScript) และไฟล์ `.nojekyll` กำหนดให้เผยแพร่โดยตรง
+
+## การตรวจอัตโนมัติ
+
+ทุก push จะรัน GitHub Actions workflow `Handbook checks` สองชุด โดยเครื่องมือทั้งหมดอยู่ใต้ `.github/scripts` และใช้เฉพาะตอนตรวจ ตัวคู่มือยังไม่ต้องติดตั้งอะไร
+
+- **Structure, versions, links, bash -n** — จำนวนบทและชุดคำสั่งตรงกับที่คู่มือและ README อ้าง, เลขเวอร์ชันตรงกันทุกจุด, ลิงก์ภายในและ id ไม่เสีย, รายชื่อ skills ตรงกับสคริปต์ตรวจ และทุกชุดคำสั่งผ่าน `bash -n` รันเองได้ด้วย `python3 .github/scripts/check_handbook.py` (ใช้แค่ Python 3 และ Bash)
+- **Browser and accessibility** — เปิดคู่มือใน Chromium แล้วตรวจว่าไม่มี console error หรือ request ออกภายนอก, ปุ่มคัดลอกได้ข้อความตรงทุกชุด, การค้นหาและ deep link ทำงาน, ไม่มี horizontal overflow ที่ 320–1440px และ axe-core ไม่พบ violation ทั้งธีม light และ dark รันเองได้ด้วย `cd .github/scripts && npm ci && npx playwright install chromium && node browser-check.mjs`
+
+เมื่อปรับเวอร์ชัน ให้แก้เลขเวอร์ชันให้ครบทุกจุดและเพิ่มแถวใน changelog ของบท 13 มิฉะนั้นชุดแรกจะไม่ผ่าน

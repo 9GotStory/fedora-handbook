@@ -1,0 +1,38 @@
+name: Handbook checks
+
+# Runs on every push, so a branch is checked before and while it has a pull request.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Structure, versions, links, bash -n
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/scripts/check_handbook.py
+
+  browser:
+    name: Browser and accessibility
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .github/scripts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .github/scripts/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node browser-check.mjs

@@ -1,0 +1,13 @@
+{
+  "name": "fedora-handbook-checks",
+  "private": true,
+  "description": "CI-only tooling for the handbook checks. The handbook itself has no dependencies.",
+  "type": "module",
+  "scripts": {
+    "check": "node browser-check.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}
