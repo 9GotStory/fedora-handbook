@@ -22,11 +22,6 @@ const test = base.extend({
 })
 
 test('navigate chapters, links and history', async ({ page, hit, hasTouch }) => {
-  // Temporary negative control to verify that a failed E2E blocks Pages.
-  if (test.info().project.name === 'chrome-desktop') {
-    const entry = await page.request.get('/')
-    expect(await entry.text()).not.toContain('temporary-pages-gate-probe')
-  }
   const menu = page.locator('#menu')
   const sidebar = page.locator('.sidebar')
   const top = () => expect(page.locator('#top h1')).toBeInViewport()
