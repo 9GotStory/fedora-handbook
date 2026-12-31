@@ -8,10 +8,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: checks-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   static:
     name: Structure, versions, links, bash -n
@@ -36,3 +32,77 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node browser-check.mjs
+
+  test:
+    name: ${{ matrix.browser }} / ${{ matrix.mode }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .github/scripts
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, msedge, firefox, webkit]
+        mode: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Install Playwright browser
+        if: matrix.browser == 'firefox' || matrix.browser == 'webkit'
+        run: npx --no-install playwright install ${{ matrix.browser }}
+      - run: npm test -- --project=${{ matrix.browser }}-${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-${{ matrix.browser }}-${{ matrix.mode }}
+          path: .github/scripts/test-results/**/*.png
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    name: Deploy GitHub Pages
+    needs: [static, browser, test]
+    if: github.ref == 'refs/heads/main' && success()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Package the tested site
+        run: |
+          mkdir _site
+          cp index.html fedora-handbook.html _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Prevent an older run from replacing a newer site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::main has advanced. Refusing to publish a stale commit."
+            exit 1
+          fi
+      - uses: actions/deploy-pages@v5
+        id: publish

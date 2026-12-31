@@ -49,7 +49,7 @@ class Handbook(HTMLParser):
             self.labelledby.append(a["aria-labelledby"])
         if tag in ("script", "img", "iframe", "audio", "video", "source") and a.get("src"):
             self.external_loads.append(f"<{tag} src={a['src']}>")
-        if tag == "link":
+        if tag == "link" and not (a.get("rel") == "icon" and a.get("href") == "data:,"):
             self.external_loads.append(f"<link href={a.get('href')}>")
         if tag == "section" and "chapter" in classes:
             self.chapters.append({"id": a.get("id"), "topics": []})

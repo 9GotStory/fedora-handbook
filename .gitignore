@@ -1,1 +1,3 @@
 node_modules/
+.github/scripts/test-results/
+.github/scripts/playwright-report/

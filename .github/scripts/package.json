@@ -4,7 +4,8 @@
   "description": "CI-only tooling for the handbook checks. The handbook itself has no dependencies.",
   "type": "module",
   "scripts": {
-    "check": "node browser-check.mjs"
+    "check": "node browser-check.mjs",
+    "test": "playwright test"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
